@@ -4,6 +4,7 @@ import {
   findEra,
   formatResultText,
   formatWareki,
+  inputsForWesternYear,
   maxEraYear,
   parseYear,
   warekiToWestern,
@@ -99,6 +100,14 @@ describe('補助関数', () => {
       { name: '平成', startYear: 1989, endYear: 2019, yearCount: 31 },
       { name: '令和', startYear: 2019, endYear: 2100, yearCount: 82 },
     ]);
+  });
+  it('inputsForWesternYear は西暦年から入力一式を作り境界年は新しい元号を選ぶ', () => {
+    expect(inputsForWesternYear(2026)).toEqual({ westernYear: '2026', era: '令和', eraYear: '8' });
+    expect(inputsForWesternYear(2019)).toEqual({ westernYear: '2019', era: '令和', eraYear: '1' });
+    expect(inputsForWesternYear(1989)).toEqual({ westernYear: '1989', era: '平成', eraYear: '1' });
+    expect(inputsForWesternYear(1868)).toEqual({ westernYear: '1868', era: '明治', eraYear: '1' });
+    expect(inputsForWesternYear(1867)).toBeNull();
+    expect(inputsForWesternYear(2101)).toBeNull();
   });
   it('formatResultText はラベル: 値の行にする', () => {
     expect(formatResultText([{ label: '和暦', value: '令和8年' }])).toBe('和暦: 令和8年');

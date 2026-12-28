@@ -93,6 +93,22 @@ describe('App', () => {
     expect(list).toHaveTextContent('82年分');
   });
 
+  it('今年を入力ボタンで西暦と和暦が今年になる', async () => {
+    const user = userEvent.setup();
+    const spy = vi.spyOn(Date.prototype, 'getFullYear').mockReturnValue(2030);
+    localStorage.setItem(
+      INPUTS_KEY,
+      JSON.stringify({ version: 1, inputs: { westernYear: '1900', era: '明治', eraYear: '33' } }),
+    );
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '今年を入力' }));
+    expect(screen.getByLabelText('西暦（年）')).toHaveValue(2030);
+    expect(screen.getByLabelText('元号')).toHaveValue('令和');
+    expect(screen.getByLabelText('和暦年')).toHaveValue(12);
+    expect(screen.getByLabelText('西暦から和暦への変換結果')).toHaveTextContent('令和12年');
+    spy.mockRestore();
+  });
+
   it('結果をコピーすると全行がクリップボードへ入り成功表示になる', async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);
