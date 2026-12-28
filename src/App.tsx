@@ -12,7 +12,13 @@ import {
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
-import { formatWareki, maxEraYear, warekiToWestern, westernToWareki } from './domain/logic';
+import {
+  eraSummaries,
+  formatWareki,
+  maxEraYear,
+  warekiToWestern,
+  westernToWareki,
+} from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
 import { ERAS, defaultInputs, type CalcInputs } from './domain/types';
 
@@ -130,6 +136,28 @@ export default function App() {
                   },
                 ]}
               />
+            </Stack>
+          </Card>
+
+          <Card withBorder padding="lg" aria-label="年数一覧">
+            <Stack gap="md">
+              <Title order={2} size="h4">
+                元号ごとの年数
+              </Title>
+              <Stack gap="xs">
+                {eraSummaries().map((era) => (
+                  <Group key={era.name} justify="space-between">
+                    <Text>{era.name}</Text>
+                    <Text c="dimmed" size="sm">
+                      {era.startYear}年〜{era.endYear}年
+                    </Text>
+                    <Text fw={700}>{era.yearCount}年分</Text>
+                  </Group>
+                ))}
+              </Stack>
+              <Text c="dimmed" size="sm">
+                令和は西暦2100年（このツールの上限）までの年数です。改元の年は両方の元号に数えます。
+              </Text>
             </Stack>
           </Card>
 
