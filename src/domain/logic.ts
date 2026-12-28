@@ -61,6 +61,22 @@ export function warekiToWestern(eraName: string, value: string): number | null {
   return western > era.endYear ? null : western;
 }
 
+export interface EraSummary {
+  name: string;
+  startYear: number;
+  endYear: number;
+  /** その元号で受け付ける年数（最終年−元年＋1。令和は西暦2100年まで）。 */
+  yearCount: number;
+}
+
+/** 元号ごとの西暦範囲と年数の一覧（古い順）。元号定義は静的なので定数として持つ。 */
+export const ERA_SUMMARIES: EraSummary[] = ERAS.map((era) => ({
+  name: era.name,
+  startYear: era.startYear,
+  endYear: era.endYear,
+  yearCount: era.endYear - era.startYear + 1,
+}));
+
 /** 結果行をコピー用のテキスト（1行に「ラベル: 値」）に整形する。 */
 export function formatResultText(rows: { label: string; value: string }[]): string {
   return rows.map((row) => `${row.label}: ${row.value}`).join('\n');

@@ -76,6 +76,23 @@ describe('App', () => {
     expect(screen.getByLabelText('和暦年')).toHaveValue(8);
   });
 
+  it('元号ごとの年数一覧を表示する', () => {
+    render(<App />);
+    const list = screen.getByLabelText('年数一覧');
+    expect(list).toHaveTextContent('明治');
+    expect(list).toHaveTextContent('1868年〜1912年');
+    expect(list).toHaveTextContent('45年分');
+    expect(list).toHaveTextContent('大正');
+    expect(list).toHaveTextContent('15年分');
+    expect(list).toHaveTextContent('昭和');
+    expect(list).toHaveTextContent('64年分');
+    expect(list).toHaveTextContent('平成');
+    expect(list).toHaveTextContent('31年分');
+    expect(list).toHaveTextContent('令和');
+    expect(list).toHaveTextContent('2019年〜2100年');
+    expect(list).toHaveTextContent('82年分');
+  });
+
   it('結果をコピーすると全行がクリップボードへ入り成功表示になる', async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);
