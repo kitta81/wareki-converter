@@ -2,7 +2,7 @@
  * 和暦・西暦の純粋な変換（spec.md「変換の仕様」参照）。
  * 境界年（改元の年）は両方の元号を返し、1年は「元年」と表示する。
  */
-import { ERAS, MAX_WESTERN_YEAR, MIN_WESTERN_YEAR, type Era } from './types';
+import { ERAS, MAX_WESTERN_YEAR, MIN_WESTERN_YEAR, type CalcInputs, type Era } from './types';
 
 export interface WarekiYear {
   era: string;
@@ -76,6 +76,14 @@ export const ERA_SUMMARIES: EraSummary[] = ERAS.map((era) => ({
   endYear: era.endYear,
   yearCount: era.endYear - era.startYear + 1,
 }));
+
+/** 西暦年から入力一式（西暦・元号・和暦年）を作る。境界年は新しい方の元号を選ぶ。範囲外は null。 */
+export function inputsForWesternYear(year: number): CalcInputs | null {
+  const wareki = westernToWareki(String(year));
+  if (wareki === null) return null;
+  const latest = wareki[wareki.length - 1];
+  return { westernYear: String(year), era: latest.era, eraYear: String(latest.year) };
+}
 
 /** 結果行をコピー用のテキスト（1行に「ラベル: 値」）に整形する。 */
 export function formatResultText(rows: { label: string; value: string }[]): string {

@@ -15,6 +15,7 @@ import { ResultCard } from './components/ResultCard';
 import {
   ERA_SUMMARIES,
   formatWareki,
+  inputsForWesternYear,
   maxEraYear,
   warekiToWestern,
   westernToWareki,
@@ -161,9 +162,20 @@ export default function App() {
             </Stack>
           </Card>
 
-          <Button variant="default" onClick={() => setInputs(defaultInputs())}>
-            初期値に戻す
-          </Button>
+          <Group grow>
+            <Button
+              variant="default"
+              onClick={() => {
+                const current = inputsForWesternYear(new Date().getFullYear());
+                if (current !== null) setInputs(current);
+              }}
+            >
+              今年を入力
+            </Button>
+            <Button variant="default" onClick={() => setInputs(defaultInputs())}>
+              初期値に戻す
+            </Button>
+          </Group>
         </Stack>
       </Container>
     </MantineProvider>

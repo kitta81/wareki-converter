@@ -13,7 +13,7 @@
 
 - `src/main.tsx` / `src/App.tsx`: エントリポイントと画面全体
 - `src/domain/types.ts`: 型定義（変換入力 `CalcInputs`、元号定義 `ERAS`、西暦の範囲、初期値）
-- `src/domain/logic.ts`: 純粋関数（年解析 `parseYear`、西暦→和暦 `westernToWareki`、和暦→西暦 `warekiToWestern`、元年表示 `formatWareki`、コピー用テキスト整形 `formatResultText`、元号ごとの年数一覧 `ERA_SUMMARIES`）
+- `src/domain/logic.ts`: 純粋関数（年解析 `parseYear`、西暦→和暦 `westernToWareki`、和暦→西暦 `warekiToWestern`、元年表示 `formatWareki`、コピー用テキスト整形 `formatResultText`、元号ごとの年数一覧 `ERA_SUMMARIES`、西暦年からの入力生成 `inputsForWesternYear`）
 - `src/domain/storage.ts`: localStorage への入力の保存・読み込み
 - `src/components/ResultCard.tsx`: 計算結果の表示部品（ラベルと値の行。`copyable` のとき全行コピーボタン付き）
 - テストは対象モジュールの隣に同居させる
