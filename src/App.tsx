@@ -13,7 +13,7 @@ import {
 import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
 import {
-  eraSummaries,
+  ERA_SUMMARIES,
   formatWareki,
   maxEraYear,
   warekiToWestern,
@@ -139,13 +139,13 @@ export default function App() {
             </Stack>
           </Card>
 
-          <Card withBorder padding="lg" aria-label="年数一覧">
+          <Card withBorder padding="lg" role="region" aria-label="年数一覧">
             <Stack gap="md">
               <Title order={2} size="h4">
                 元号ごとの年数
               </Title>
               <Stack gap="xs">
-                {eraSummaries().map((era) => (
+                {ERA_SUMMARIES.map((era) => (
                   <Group key={era.name} justify="space-between">
                     <Text>{era.name}</Text>
                     <Text c="dimmed" size="sm">

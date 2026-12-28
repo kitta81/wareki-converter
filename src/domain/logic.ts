@@ -69,15 +69,13 @@ export interface EraSummary {
   yearCount: number;
 }
 
-/** 元号ごとの西暦範囲と年数の一覧（古い順）。 */
-export function eraSummaries(): EraSummary[] {
-  return ERAS.map((era) => ({
-    name: era.name,
-    startYear: era.startYear,
-    endYear: era.endYear,
-    yearCount: era.endYear - era.startYear + 1,
-  }));
-}
+/** 元号ごとの西暦範囲と年数の一覧（古い順）。元号定義は静的なので定数として持つ。 */
+export const ERA_SUMMARIES: EraSummary[] = ERAS.map((era) => ({
+  name: era.name,
+  startYear: era.startYear,
+  endYear: era.endYear,
+  yearCount: era.endYear - era.startYear + 1,
+}));
 
 /** 結果行をコピー用のテキスト（1行に「ラベル: 値」）に整形する。 */
 export function formatResultText(rows: { label: string; value: string }[]): string {

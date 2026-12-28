@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  eraSummaries,
+  ERA_SUMMARIES,
   findEra,
   formatResultText,
   formatWareki,
@@ -91,8 +91,8 @@ describe('補助関数', () => {
     expect(maxEraYear('令和')).toBe(82);
     expect(maxEraYear('慶応')).toBeNull();
   });
-  it('eraSummaries は元号ごとの西暦範囲と年数を返す', () => {
-    expect(eraSummaries()).toEqual([
+  it('ERA_SUMMARIES は元号ごとの西暦範囲と年数を返す', () => {
+    expect(ERA_SUMMARIES).toEqual([
       { name: '明治', startYear: 1868, endYear: 1912, yearCount: 45 },
       { name: '大正', startYear: 1912, endYear: 1926, yearCount: 15 },
       { name: '昭和', startYear: 1926, endYear: 1989, yearCount: 64 },
