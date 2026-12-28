@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/kitta81/wareki-converter/compare/wareki-converter-v0.2.0...wareki-converter-v0.3.0) (2026-12-28)
+
+
+### 新機能
+
+* 今年を入力するプリセットボタン ([#10](https://github.com/kitta81/wareki-converter/issues/10)) ([25aaaac](https://github.com/kitta81/wareki-converter/commit/25aaaac9af53646bc73c334312c3e78a2f4380a8))
+* 元号ごとの年数一覧表示 ([#7](https://github.com/kitta81/wareki-converter/issues/7)) ([e984624](https://github.com/kitta81/wareki-converter/commit/e984624301bef4971544ca56f6bf1e0d1cb6a0be))
+
 ## [0.2.0](https://github.com/kitta81/wareki-converter/compare/wareki-converter-v0.1.0...wareki-converter-v0.2.0) (2026-12-28)
 
 
