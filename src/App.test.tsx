@@ -91,6 +91,11 @@ describe('App', () => {
     expect(list).toHaveTextContent('令和');
     expect(list).toHaveTextContent('2019年〜2100年');
     expect(list).toHaveTextContent('82年分');
+    expect(list).toHaveTextContent('開始日: 1868年9月8日（旧暦）');
+    expect(list).toHaveTextContent('開始日: 1912年7月30日');
+    expect(list).toHaveTextContent('開始日: 1926年12月25日');
+    expect(list).toHaveTextContent('開始日: 1989年1月8日');
+    expect(list).toHaveTextContent('開始日: 2019年5月1日');
   });
 
   it('今年を入力ボタンで西暦と和暦が今年になる', async () => {
