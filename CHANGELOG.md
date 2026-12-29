@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/kitta81/wareki-converter/compare/wareki-converter-v0.3.0...wareki-converter-v0.4.0) (2026-12-29)
+
+
+### 新機能
+
+* 元号の開始日を表示する ([#12](https://github.com/kitta81/wareki-converter/issues/12)) ([f670a64](https://github.com/kitta81/wareki-converter/commit/f670a64b66a1b0734b6cebefbd29b2c97779b1a4))
+
 ## [0.3.0](https://github.com/kitta81/wareki-converter/compare/wareki-converter-v0.2.0...wareki-converter-v0.3.0) (2026-12-28)
 
 
