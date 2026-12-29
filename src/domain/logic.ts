@@ -67,6 +67,8 @@ export interface EraSummary {
   endYear: number;
   /** その元号で受け付ける年数（最終年−元年＋1。令和は西暦2100年まで）。 */
   yearCount: number;
+  /** 開始日の表示（年月日。明治は旧暦）。 */
+  startDateLabel: string;
 }
 
 /** 元号ごとの西暦範囲と年数の一覧（古い順）。元号定義は静的なので定数として持つ。 */
@@ -75,6 +77,7 @@ export const ERA_SUMMARIES: EraSummary[] = ERAS.map((era) => ({
   startYear: era.startYear,
   endYear: era.endYear,
   yearCount: era.endYear - era.startYear + 1,
+  startDateLabel: era.startDateLabel,
 }));
 
 /** 西暦年から入力一式（西暦・元号・和暦年）を作る。境界年は新しい方の元号を選ぶ。範囲外は null。 */
