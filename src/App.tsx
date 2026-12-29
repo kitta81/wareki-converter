@@ -147,13 +147,20 @@ export default function App() {
               </Title>
               <Stack gap="xs">
                 {ERA_SUMMARIES.map((era) => (
-                  <Group key={era.name} justify="space-between">
-                    <Text>{era.name}</Text>
+                  <Stack key={era.name} gap={0}>
+                    <Group justify="space-between">
+                      <Group gap="xs">
+                        <Text>{era.name}</Text>
+                        <Text c="dimmed" size="sm">
+                          {era.startYear}年〜{era.endYear}年
+                        </Text>
+                      </Group>
+                      <Text fw={700}>{era.yearCount}年分</Text>
+                    </Group>
                     <Text c="dimmed" size="sm">
-                      {era.startYear}年〜{era.endYear}年
+                      開始日: {era.startDateLabel}
                     </Text>
-                    <Text fw={700}>{era.yearCount}年分</Text>
-                  </Group>
+                  </Stack>
                 ))}
               </Stack>
               <Text c="dimmed" size="sm">

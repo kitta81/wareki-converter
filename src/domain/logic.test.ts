@@ -92,13 +92,43 @@ describe('補助関数', () => {
     expect(maxEraYear('令和')).toBe(82);
     expect(maxEraYear('慶応')).toBeNull();
   });
-  it('ERA_SUMMARIES は元号ごとの西暦範囲と年数を返す', () => {
+  it('ERA_SUMMARIES は元号ごとの西暦範囲と年数と開始日を返す', () => {
     expect(ERA_SUMMARIES).toEqual([
-      { name: '明治', startYear: 1868, endYear: 1912, yearCount: 45 },
-      { name: '大正', startYear: 1912, endYear: 1926, yearCount: 15 },
-      { name: '昭和', startYear: 1926, endYear: 1989, yearCount: 64 },
-      { name: '平成', startYear: 1989, endYear: 2019, yearCount: 31 },
-      { name: '令和', startYear: 2019, endYear: 2100, yearCount: 82 },
+      {
+        name: '明治',
+        startYear: 1868,
+        endYear: 1912,
+        yearCount: 45,
+        startDateLabel: '1868年9月8日（旧暦）',
+      },
+      {
+        name: '大正',
+        startYear: 1912,
+        endYear: 1926,
+        yearCount: 15,
+        startDateLabel: '1912年7月30日',
+      },
+      {
+        name: '昭和',
+        startYear: 1926,
+        endYear: 1989,
+        yearCount: 64,
+        startDateLabel: '1926年12月25日',
+      },
+      {
+        name: '平成',
+        startYear: 1989,
+        endYear: 2019,
+        yearCount: 31,
+        startDateLabel: '1989年1月8日',
+      },
+      {
+        name: '令和',
+        startYear: 2019,
+        endYear: 2100,
+        yearCount: 82,
+        startDateLabel: '2019年5月1日',
+      },
     ]);
   });
   it('inputsForWesternYear は西暦年から入力一式を作り境界年は新しい元号を選ぶ', () => {
